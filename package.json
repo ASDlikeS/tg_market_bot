@@ -8,7 +8,8 @@
     "@types/pg": "^8.20.0"
   },
   "scripts": {
-    "dev": "bun run src/index.ts"
+    "dev": "bun run src/index.ts",
+    "migrate": "bun run src/database/migrations/migrate.ts"
   },
   "peerDependencies": {
     "typescript": "^5"
