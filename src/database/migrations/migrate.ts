@@ -4,6 +4,16 @@ async function migrate() {
   const client = await pool.connect();
   try {
     await client.query(`
+      CREATE TABLE IF NOT EXISTS users (
+        telegram_id BIGINT PRIMARY KEY,
+        nickname TEXT,
+        balance DECIMAL(10,2) DEFAULT 0 CHECK (balance >= 0), 
+        created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+        updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+         );
+    `);
+
+    await client.query(`
       CREATE TABLE IF NOT EXISTS purchases (
         id SERIAL PRIMARY KEY,
         user_id BIGINT NOT NULL REFERENCES users(telegram_id) ON DELETE CASCADE,
